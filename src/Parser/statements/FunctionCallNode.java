@@ -1,6 +1,7 @@
 package Parser.statements;
 import Parser.*;
 import Tokenizer.*;
+import Visitor.Visitor;
 
 public class FunctionCallNode extends StatementNode {
     public FunctionCallNode(Parser parser) {
@@ -21,5 +22,9 @@ public class FunctionCallNode extends StatementNode {
         consume("RPAREN");
         consume("SEMICOLON");
         return this;
+    }
+    @Override
+    public Object accept(Visitor visitor) {
+        return visitor.visitFunctionCall(this);
     }
 }

@@ -1,6 +1,7 @@
 package Parser.statements;
 import Parser.*;
 import Tokenizer.*;
+import Visitor.Visitor;
 
 public class BreakStatementNode extends StatementNode {
     public BreakStatementNode(Parser parser) {
@@ -12,5 +13,9 @@ public class BreakStatementNode extends StatementNode {
         consume("KW_BREAK");
         consume("SEMICOLON");
         return this;
+    }
+    @Override
+    public Object accept(Visitor visitor) {
+        return visitor.visitBreak(this);
     }
 }

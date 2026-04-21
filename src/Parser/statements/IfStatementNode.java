@@ -2,6 +2,7 @@ package Parser.statements;
 import Parser.AstNode;
 import Parser.Parser;
 import Tokenizer.Token;
+import Visitor.Visitor;
 public class IfStatementNode extends StatementNode {
     public IfStatementNode(Parser parser) {
         super(parser);
@@ -26,5 +27,9 @@ public class IfStatementNode extends StatementNode {
             addChild(new BlockNode(parser).parse());
         }
         return this;
+    }
+    @Override
+    public Object accept(Visitor visitor) {
+        return visitor.visitIf(this);
     }
 }

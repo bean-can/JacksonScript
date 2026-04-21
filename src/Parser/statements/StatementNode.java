@@ -2,6 +2,7 @@ package Parser.statements;
 import Parser.AstNode;
 import Parser.Parser;
 import Tokenizer.Token;
+import Visitor.Visitor;
 
 public class StatementNode extends AstNode {
     public StatementNode(Parser parser){
@@ -49,5 +50,9 @@ public class StatementNode extends AstNode {
         }
         
         return null;
+    }
+    @Override
+    public Object accept(Visitor visitor) {
+        return visitor.visitStatement(this);
     }
 }

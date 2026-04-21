@@ -1,6 +1,7 @@
 package Parser.statements;
 import Parser.*;
 import Tokenizer.*;
+import Visitor.Visitor;
 
 public class ReturnStatementNode extends StatementNode {
     public ReturnStatementNode(Parser parser) {
@@ -15,5 +16,9 @@ public class ReturnStatementNode extends StatementNode {
         }
         consume("SEMICOLON"); // Consume the ';' token
         return this;
+    }
+    @Override
+    public Object accept(Visitor visitor) {
+        return visitor.visitReturn(this);
     }
 }

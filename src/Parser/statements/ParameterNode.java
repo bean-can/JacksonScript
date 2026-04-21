@@ -1,6 +1,7 @@
 package Parser.statements;
 import Parser.*;
 import Tokenizer.*;
+import Visitor.Visitor;
 
 public class ParameterNode extends StatementNode {
     public ParameterNode(Parser parser) {
@@ -27,4 +28,8 @@ public AstNode parse() {
     consume("IDENTIFIER");
     return this;
 }
+@Override
+    public Object accept(Visitor visitor) {
+        return visitor.visitParameter(this);
+    }
 }

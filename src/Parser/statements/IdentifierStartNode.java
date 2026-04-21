@@ -2,6 +2,7 @@ package Parser.statements;
 
 import Parser.*;
 import Tokenizer.*;
+import Visitor.Visitor;
 
 public class IdentifierStartNode extends StatementNode {
     public IdentifierStartNode(Parser parser) {
@@ -39,4 +40,8 @@ public AstNode parse() {
     
     return this;
 }
+@Override
+    public Object accept(Visitor visitor) {
+        return visitor.visitIdentifier(this);
+    }
 }

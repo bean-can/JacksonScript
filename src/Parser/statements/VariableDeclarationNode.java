@@ -1,6 +1,7 @@
 package Parser.statements;
 import Parser.*;
 import Tokenizer.*;
+import Visitor.Visitor;
 public class VariableDeclarationNode extends StatementNode {
     public VariableDeclarationNode(Parser parser) {
         super(parser);
@@ -29,5 +30,9 @@ public class VariableDeclarationNode extends StatementNode {
         addChild(new ExpressionNode(parser).parse());
         consume("SEMICOLON");
         return this;
+    }
+    @Override
+    public Object accept(Visitor visitor) {
+        return visitor.visitVariableDeclare(this);
     }
 }

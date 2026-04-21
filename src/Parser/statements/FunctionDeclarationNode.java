@@ -1,6 +1,7 @@
 package Parser.statements;
 import Parser.*;
 import Tokenizer.*;
+import Visitor.Visitor;
 
 public class FunctionDeclarationNode extends StatementNode {
     public FunctionDeclarationNode(Parser parser) {
@@ -38,5 +39,8 @@ public class FunctionDeclarationNode extends StatementNode {
         addChild(new BlockNode(parser).parse());
         return this;
     }
-
+    @Override
+    public Object accept(Visitor visitor) {
+        return visitor.visitFunctionDeclaration(this);
+    }
 }

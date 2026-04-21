@@ -1,6 +1,7 @@
 package Parser.statements;
 import Parser.*;
 import Tokenizer.*;
+import Visitor.Visitor;
 
 public class MoveStatementTailNode extends StatementNode{
 
@@ -28,5 +29,9 @@ public class MoveStatementTailNode extends StatementNode{
         consume("IDENTIFIER"); 
         consume("SEMICOLON");
         return this;
+    }
+    @Override
+    public Object accept(Visitor visitor) {
+        return visitor.visitMove(this);
     }
 }

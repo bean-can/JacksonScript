@@ -1,6 +1,7 @@
 package Parser;
 import java.util.ArrayList;
 import Tokenizer.Token;
+import Visitor.Visitor;
 
 public abstract class AstNode {
     protected ArrayList<Token> FIRST = new ArrayList<Token>();
@@ -54,4 +55,5 @@ public abstract class AstNode {
         }
         parser.tokenIndex++;
     }
+    public abstract Object accept(Visitor visitor);
 }

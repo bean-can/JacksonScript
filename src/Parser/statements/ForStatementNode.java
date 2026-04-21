@@ -1,6 +1,7 @@
 package Parser.statements;
 import Parser.*;
 import Tokenizer.*;
+import Visitor.Visitor;
 public class ForStatementNode extends StatementNode {
     public ForStatementNode(Parser parser) {
         super(parser);
@@ -29,5 +30,9 @@ public AstNode parse() {
     @Override
     public AstNode createChild() {
         return null;
+    }
+    @Override
+    public Object accept(Visitor visitor) {
+        return visitor.visitFor(this);
     }
 }

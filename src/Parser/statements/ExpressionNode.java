@@ -1,5 +1,6 @@
 package Parser.statements;
 import Parser.*;
+import Visitor.Visitor;
 
 public class ExpressionNode extends AstNode {
     public ExpressionNode(Parser parser) {
@@ -134,7 +135,10 @@ public class ExpressionNode extends AstNode {
             System.err.println("Syntax error in expression: unexpected token " + name);
         }
     }
-
+    @Override
+    public Object accept(Visitor visitor) {
+        return visitor.visitExpression(this);
+    }
     @Override
     public AstNode createChild() { return null; }
 }

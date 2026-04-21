@@ -1,6 +1,7 @@
 package Parser.statements;
 import Parser.*;
 import Tokenizer.*;
+import Visitor.Visitor;
 
 public class BlockNode extends StatementNode {
     public BlockNode(Parser parser) {
@@ -24,5 +25,10 @@ public class BlockNode extends StatementNode {
         }
         consume("RBRACE");
         return this;
+    }
+
+    @Override
+    public Object accept(Visitor visitor) {
+        return visitor.visitBlock(this);
     }
 }
